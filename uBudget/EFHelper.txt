@@ -1,0 +1,5 @@
+PS C:\Source\uBudget> dotnet ef dbcontext scaffold "Data Source=C:\Source\uBudget\uBudget\uBudget.db" Microsoft.EntityFrameworkCore.Sqlite --project uBudget --context BudgetContext --context-dir Data --output-dir Models --force
+Build started...
+Build succeeded.
+The Entity Framework tools version '10.0.8' is older than that of the runtime '10.0.15'. Update the tools for the latest features and bug fixes. See https://aka.ms/AAc1fbw for more information.
+To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
