@@ -10,8 +10,10 @@ For the initial version, UBudget needs only:
   - Income
   - Expenses
   - Dates
+  - Description
   - Amounts
   - A running/projected balance
+
 That is enough to establish the core budgeting model.
 
 ## Guiding Principle
