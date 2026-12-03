@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="~/uBudget.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
+    <header class="sticky-top">
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
 
@@ -41,6 +41,14 @@
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-page="/Transactions/Create">
+                                Add Transaction
+                            </a>
+                        </li>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-dark"
                                href="#"
@@ -50,7 +58,6 @@
                                aria-expanded="false">
                                 Maintenance
                             </a>
-
                             <ul class="dropdown-menu"
                                 aria-labelledby="maintenanceDropdown">
 
@@ -79,6 +86,27 @@
 
                                 <li>
                                     <a class="dropdown-item"
+                                       asp-page="/Maintenance/Categories/Index">
+                                        Categories
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-page="/Maintenance/PayeeMappings/Index">
+                                        Payee Mappings
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-page="/Maintenance/Members/Index">
+                                        Members
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
                                        asp-page="/Maintenance/Ledgers/Index">
                                         Ledgers
                                     </a>
@@ -100,19 +128,13 @@
 
                                 <li>
                                     <a class="dropdown-item"
-                                       asp-page="/Maintenance/Members/Index">
-                                        Members
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="dropdown-item"
                                        asp-page="/Maintenance/Transactions/Index">
                                         Transactions
                                     </a>
                                 </li>
 
                             </ul>
+
                         </li>
 
                     </ul>

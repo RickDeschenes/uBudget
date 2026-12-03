@@ -1,0 +1,32 @@
+﻿@model uBudget.Models.MaintenanceTableModel
+
+@if (!Model.Rows.Any())
+{
+    <p>No rows.</p>
+}
+else
+{
+    <div class="table-responsive maintenance-table">
+        <table class="table table-striped table-sm">
+            <thead>
+                <tr>
+                    @foreach (var property in Model.Properties)
+                    {
+                        <th>@property.Name</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var property in Model.Properties)
+                        {
+                            <td>@(property.GetValue(row))</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

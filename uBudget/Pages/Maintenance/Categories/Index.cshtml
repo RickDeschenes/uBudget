@@ -1,0 +1,18 @@
+﻿@page
+@model uBudget.Pages.Maintenance.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h1>Categories</h1>
+
+<p>
+    <a asp-page="/Maintenance/Index">Back to Maintenance</a>
+</p>
+
+<partial name="/Pages/Maintenance/_Table.cshtml"
+         model="new uBudget.Models.MaintenanceTableModel
+         {
+             Rows = Model.Rows.Cast<object>(),
+             Properties = Model.Properties
+         }" />

@@ -7,31 +7,9 @@
 <h1>Frequencies</h1>
 <p><a asp-page="/Maintenance/Index">Back to Maintenance</a></p>
 
-@if (Model.Rows.Count == 0)
-{
-    <p>No rows.</p>
-}
-else
-{
-    <table class="table table-striped table-sm">
-        <thead>
-            <tr>
-            @foreach (var property in Model.Properties)
-            {
-                <th>@property.Name</th>
-            }
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var row in Model.Rows)
-        {
-            <tr>
-            @foreach (var property in Model.Properties)
-            {
-                <td>@(property.GetValue(row))</td>
-            }
-            </tr>
-        }
-        </tbody>
-    </table>
-}
+<partial name="/Pages/Maintenance/_Table.cshtml"
+         model="new uBudget.Models.MaintenanceTableModel
+         {
+             Rows = Model.Rows.Cast<object>(),
+             Properties = Model.Properties
+         }" />

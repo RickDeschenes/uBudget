@@ -29,3 +29,15 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.maintenance-table {
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.maintenance-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: white;
+}

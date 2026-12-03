@@ -18,6 +18,8 @@ public partial class BudgetContext : DbContext
 
     public virtual DbSet<Amount> Amounts { get; set; }
 
+    public virtual DbSet<Category> Categories { get; set; }
+
     public virtual DbSet<Frequency> Frequencies { get; set; }
 
     public virtual DbSet<Item> Items { get; set; }
@@ -27,6 +29,8 @@ public partial class BudgetContext : DbContext
     public virtual DbSet<Ledger> Ledgers { get; set; }
 
     public virtual DbSet<Member> Members { get; set; }
+
+    public virtual DbSet<PayeeMapping> PayeeMappings { get; set; }
 
     public virtual DbSet<Transaction> Transactions { get; set; }
 
@@ -45,6 +49,30 @@ public partial class BudgetContext : DbContext
             entity.HasOne(d => d.Item).WithMany(p => p.Amounts)
                 .HasForeignKey(d => d.ItemId)
                 .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.ToTable("Category");
+
+            entity.HasIndex(
+                e => new { e.ParentCategoryId, e.Name },
+                "UX_Category_Parent_Name")
+                .IsUnique();
+
+            entity.HasIndex(
+                e => e.ParentCategoryId,
+                "IX_Category_ParentCategoryId");
+
+            entity.Property(e => e.Name)
+                .IsRequired();
+
+            entity.Property(e => e.Type)
+                .IsRequired();
+
+            entity.HasOne(d => d.ParentCategory)
+                .WithMany(p => p.InverseParentCategory)
+                .HasForeignKey(d => d.ParentCategoryId);
         });
 
         modelBuilder.Entity<Frequency>(entity =>
@@ -114,6 +142,32 @@ public partial class BudgetContext : DbContext
 
             entity.HasOne(d => d.Ledger).WithMany(p => p.Members).HasForeignKey(d => d.LedgerId);
         });
+
+        modelBuilder.Entity<PayeeMapping>(entity =>
+        {
+            entity.ToTable("PayeeMapping");
+
+            entity.HasIndex(
+                e => e.CategoryId,
+                "IX_PayeeMapping_CategoryId");
+
+            entity.HasIndex(
+                e => e.PayeePattern,
+                "UX_PayeeMapping_PayeePattern")
+                .IsUnique();
+
+            entity.Property(e => e.PayeePattern)
+                .IsRequired();
+
+            entity.Property(e => e.PayeeName)
+                .IsRequired();
+
+            entity.HasOne(d => d.Category)
+                .WithMany(p => p.PayeeMappings)
+                .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
 
         modelBuilder.Entity<Transaction>(entity =>
         {
